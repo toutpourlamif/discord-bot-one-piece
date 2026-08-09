@@ -9,7 +9,7 @@ import { createRngForGenerator } from './rng.js';
 export function evaluateGeneratorHappening(gen: EventGenerator, ctx: GeneratorContext): Rng | null {
   if (gen.conditions && !gen.conditions(ctx)) return null;
   if (gen.cooldownBuckets !== undefined && ctx.history.countSinceNBuckets(gen.key, gen.cooldownBuckets) > 0) return null;
-  if (gen.oneTime === true && ctx.history.has(gen.key)) return null;
+  if (gen.oneTime === true && ctx.history.lastResolutionOf(gen.key) !== undefined) return null;
 
   const rng = createRngForGenerator(gen, ctx);
   if (rng.next() >= gen.probability(ctx)) return null;

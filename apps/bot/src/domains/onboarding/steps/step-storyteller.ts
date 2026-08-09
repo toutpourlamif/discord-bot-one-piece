@@ -18,11 +18,7 @@ import type { SceneStep } from '../scenario.js';
 // TODO: placeholder — swap for the storyteller's real assets once available (borrowing Zoro's in the meantime).
 // Même personnage : inconnu pendant qu'il narre le passé, puis révélé une fois qu'on le rencontre sur la place.
 const MYSTERIOUS_MAN: DialogueSpeaker = { name: 'Un Homme Mystérieux', path: 'characters/yotsuba/roronoa-zoro' };
-export const STORYTELLER: DialogueSpeaker = {
-  name: 'Le vieux conteur',
-  path: 'characters/yotsuba/roronoa-zoro',
-  emotions: ['scared', 'default'],
-};
+export const STORYTELLER: DialogueSpeaker = { name: 'Le vieux conteur', path: 'characters/yotsuba/roronoa-zoro' };
 
 export const STORYTELLER_FLAVOR_RESPONSES: Record<string, string> = {
   fascinating: 'TODO: texte à retravailler — réponse à "C\'est fascinant"',

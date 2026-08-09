@@ -1,0 +1,6 @@
+ALTER TABLE "player" ALTER COLUMN "onboarding_step" SET DATA TYPE text;--> statement-breakpoint
+ALTER TABLE "player" ALTER COLUMN "onboarding_step" SET DEFAULT 'intro'::text;--> statement-breakpoint
+DROP TYPE "public"."onboarding_step";--> statement-breakpoint
+CREATE TYPE "public"."onboarding_step" AS ENUM('intro', 'gold-roger-distant-march', 'gold-roger-close-march', 'gold-roger-chained-hands', 'gold-roger-climbs-stairs', 'gold-roger-blade-view', 'gold-roger-accepts-fate', 'gold-roger-blades-rise', 'gold-roger-blade-view-behind', 'gold-roger-crowd-reaction', 'gold-roger-laughs', 'gold-roger-treasure-reveal', 'storyteller-legacy-begins', 'storyteller-pirate-era', 'storyteller-square', 'storyteller-turns-to-you', 'storyteller-question', 'storyteller-coin-flip-answer', 'storyteller-coin-flip', 'storyteller-coin-flip-throw', 'storyteller-coin-flip-lands', 'storyteller-coin-flip-reaction', 'storyteller-encyclopedia', 'info-mission', 'boat-gifted', 'boat-departure', 'boat-search-supplies', 'inventory-mission');--> statement-breakpoint
+ALTER TABLE "player" ALTER COLUMN "onboarding_step" SET DEFAULT 'intro'::"public"."onboarding_step";--> statement-breakpoint
+ALTER TABLE "player" ALTER COLUMN "onboarding_step" SET DATA TYPE "public"."onboarding_step" USING "onboarding_step"::"public"."onboarding_step";
