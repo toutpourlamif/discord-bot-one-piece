@@ -26,6 +26,8 @@ export type Command = {
   requiresSynchronization?: boolean;
   requiresOpAdmin?: boolean;
   requiresOnboardingFinished?: boolean;
+  utilisation?: string;
+  description?: string;
 };
 
 export type ButtonHandler = {
