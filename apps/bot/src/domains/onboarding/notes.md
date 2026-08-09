@@ -36,15 +36,7 @@ On peut répondre, ça élimine des choix; jusqu'à qu'on clique sur :
 - Il te tend l'encyclopédie; NOUVEL ITEM
 
 /////// sur
-/////// MISSION !info (nouveau step, force la vraie commande, même pattern que fish-mission)
-
-/////// Le chien
-
-- Sur le chemin, un chien errant te suit
-- Tu le dresses, il rejoint l'équipage
-  STUB : pas de vraie mécanique de dressage encore, on l'ajoute direct au crew
-
-/////// MISSION !crew (nouveau step, force la vraie commande) — TODO: confirmer si on force la commande ou si le recrutement suffit
+/////// MISSION !info (nouveau step, force la vraie commande)
 
 /////// La barque
 
@@ -52,7 +44,8 @@ On peut répondre, ça élimine des choix; jusqu'à qu'on clique sur :
 - Tu prends la mer
 - Tu fouilles les affaires à bord -> des objets + une canne à pêche
 
-/////// MISSION !inventaire (nouveau step, force la vraie commande) — TODO: confirmer si on force la commande ou si trouver les objets suffit
+/////// MISSION !inventaire (nouveau step, force la vraie commande) — clôture de l'onboarding
 
-/////// fish-mission (existant) -> à remotiver : la canne trouvée dans la barque, plus le pêcheur random sur le ponton
-/////// after-fish (existant) -> clôture de l'onboarding
+/////// La suite se joue hors onboarding, via l'event engine une fois en mer (sea_east_blue) :
+/////// sauvetage de Koby (mainstory.dawn.koby_rescue) puis fuite face à Alvida (mainstory.dawn.alvida_chase)
+/////// cf docs/domains/event/dawn-mainstory.md

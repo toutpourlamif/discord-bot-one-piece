@@ -3,6 +3,7 @@ import { type Transaction } from '@one-piece/db';
 
 import { NotFoundError } from '../../../discord/errors.js';
 import * as characterRepository from '../../character/repository.js';
+import * as crewRepository from '../../crew/repository.js';
 import * as economyRepository from '../../economy/repository.js';
 import { changeSubZone } from '../../navigation/services/change-sub-zone.js';
 import { completeTravel } from '../../navigation/services/complete-travel.js';
@@ -97,6 +98,13 @@ export async function applyEffects(effects: Array<EventEffect>, ctx: GeneratorCo
         const template = await characterRepository.findTemplateByName(effect.templateName, tx);
         if (!template) throw new NotFoundError(`Personnage introuvable : ${effect.templateName}.`);
         await characterRepository.createCharacterInstance(ctx.player.id, template.id, tx);
+        break;
+      }
+      case 'recruitCharacter': {
+        const template = await characterRepository.findTemplateByName(effect.templateName, tx);
+        if (!template) throw new NotFoundError(`Personnage introuvable : ${effect.templateName}.`);
+        const instance = await characterRepository.createCharacterInstance(ctx.player.id, template.id, tx);
+        await crewRepository.setCharacterJoinedAt(instance.instanceId, new Date(), tx);
         break;
       }
       case 'changeStat': {

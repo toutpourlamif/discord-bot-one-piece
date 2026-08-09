@@ -3,12 +3,8 @@ import type { ActionRowBuilder, ButtonBuilder, EmbedBuilder } from 'discord.js';
 
 import type { Command, View } from '../../discord/types.js';
 import { infoCommand } from '../_info/commands/info.js';
-import { fishingCommand } from '../fishing/commands/fishing.js';
 
 import { introCommand } from './commands/intro.js';
-import { buildAfterFishEmbed } from './steps/step-after-fish.js';
-import { crewSteps } from './steps/step-crew.js';
-import { buildFishReminder, runFishStep } from './steps/step-fish.js';
 import { goldRogerSteps } from './steps/step-gold-roger.js';
 import { buildInfoMissionReminder, matchesOroJacksonQuery, runInfoMission } from './steps/step-info.js';
 import { inventorySteps } from './steps/step-inventory.js';
@@ -59,8 +55,5 @@ export const ONBOARDING_SCENARIO: ReadonlyArray<OnboardingStep> = [
     run: runInfoMission,
     reminder: buildInfoMissionReminder,
   },
-  ...crewSteps,
   ...inventorySteps,
-  { id: 'fish-mission', type: 'mission', expects: 'fish', command: fishingCommand, run: runFishStep, reminder: buildFishReminder },
-  { id: 'after-fish', type: 'scene', embed: buildAfterFishEmbed },
 ];

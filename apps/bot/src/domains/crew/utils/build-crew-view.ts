@@ -18,6 +18,7 @@ import { buildCrewCard } from '../cards/build-crew-card.js';
 import { CREW_BUTTON_NAME } from '../constants.js';
 
 import { formatCharacterName } from './format-character-name.js';
+import { getCaptain } from './get-captain.js';
 import { getCrewCapacity } from './get-crew-capacity.js';
 import { getCrewDisplayName } from './get-crew-display-name.js';
 import { isInCrewFilter } from './is-in-crew-filter.js';
@@ -49,7 +50,7 @@ export async function buildCrewView(
 
     embed.setTitle(getCrewDisplayName(player));
     embed.setDescription(`${memberList}${remainingText}`);
-    const captain = crew.find((character) => character.isCaptain);
+    const captain = getCaptain(crew);
     if (captain?.path) {
       embed.setThumbnail(buildAssetUrl(`${captain.path}/info.webp`));
     }

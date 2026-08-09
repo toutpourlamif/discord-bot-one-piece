@@ -1,5 +1,8 @@
-import { buildDialogueEmbed, buildOpEmbed, type DialogueSpeaker } from '../../../../discord/utils/index.js';
-import type { GeneratorContext, InteractiveGenerator, Resolution } from '../../types.js';
+import { buildDialogueEmbed, buildOpEmbed } from '../../../../discord/utils/index.js';
+import type { InteractiveGenerator, Resolution } from '../../types.js';
+import { getCaptainSpeaker } from '../utils.js';
+
+import { KOBY_YOUNG } from './dawn/npcs.js';
 
 export const kobyEncounter: InteractiveGenerator = {
   key: 'kobyEncounter',
@@ -41,14 +44,6 @@ export const kobyEncounter: InteractiveGenerator = {
     },
   },
 };
-
-// TODO: Le déclarer avec tous les NPC
-const KOBY_YOUNG: DialogueSpeaker = { name: 'Koby', path: 'characters/dawn/koby-young', emotions: ['happy', 'crying', 'scared'] };
-
-function getCaptainSpeaker(ctx: GeneratorContext): DialogueSpeaker {
-  const captain = ctx.crew.members.find((member) => member.isCaptain)!;
-  return { name: captain.name, path: captain.path ?? '' };
-}
 
 function resolveEncounter(): Resolution {
   return {

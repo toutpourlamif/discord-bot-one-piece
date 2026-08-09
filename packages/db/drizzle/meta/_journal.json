@@ -393,6 +393,13 @@
       "when": 1786190014758,
       "tag": "0055_add_player_stats",
       "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1786217488503,
+      "tag": "0056_remove_onboarding_crew_fish_steps",
+      "breakpoints": true
     }
   ]
 }

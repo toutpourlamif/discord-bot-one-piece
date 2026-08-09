@@ -11,4 +11,5 @@ export type EventEffect =
   | { type: 'changeSubZone'; targetSubZone: SubZone }
   | { type: 'addResource'; name: ResourceName; quantity: number }
   | { type: 'addCharacter'; templateName: string }
+  | { type: 'recruitCharacter'; templateName: string }
   | { type: 'changeStat'; stat: PlayerStatKey; amount: number };

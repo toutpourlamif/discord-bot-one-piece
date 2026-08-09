@@ -1,6 +1,5 @@
 import { pgEnum } from 'drizzle-orm/pg-core';
 
-// TODO: Double check que tout est bien et remplacer Koby
 export const ONBOARDING_STEP_IDS = [
   'intro',
   'gold-roger-distant-march',
@@ -26,15 +25,10 @@ export const ONBOARDING_STEP_IDS = [
   'storyteller-coin-flip-reaction',
   'storyteller-encyclopedia',
   'info-mission',
-  'crew-koby-encounter',
-  'crew-koby-offer',
-  'crew-mission',
   'boat-gifted',
   'boat-departure',
   'boat-search-supplies',
   'inventory-mission',
-  'fish-mission',
-  'after-fish',
 ] as const;
 
 export type OnboardingStepId = (typeof ONBOARDING_STEP_IDS)[number];

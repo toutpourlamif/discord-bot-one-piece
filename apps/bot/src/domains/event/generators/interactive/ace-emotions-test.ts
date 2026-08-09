@@ -64,11 +64,7 @@ export const aceEmotionsTest: InteractiveGenerator = {
   },
 };
 
-const ACE: DialogueSpeaker = {
-  name: 'Portgas D. Ace',
-  path: 'characters/alabasta/portgas-d-ace',
-  emotions: ['happy', 'laughing', 'thinking', 'angry', 'scared', 'crying'],
-};
+const ACE: DialogueSpeaker = { name: 'Portgas D. Ace', path: 'characters/alabasta/portgas-d-ace' };
 
 function resolveTest(): Resolution {
   return {
