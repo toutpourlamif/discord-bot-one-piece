@@ -65,7 +65,7 @@ export const DEVIL_FRUIT_TEMPLATES_DATA = [
   },
   {
     name: 'Bara Bara no Mi',
-    types: [],
+    types: ['NORMAL', 'GHOST'],
     hpBonus: 0,
     combatBonus: 18,
     imageUrl: buildDevilFruitImageUrl('bara-bara'),
