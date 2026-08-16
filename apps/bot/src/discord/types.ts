@@ -18,7 +18,7 @@ export type CommandContext = {
   player: Player;
   guild: Guild;
 };
-
+//TODO: penser à traduire utilisation et description en anglais
 export type Command = {
   names: CommandNames;
   aliases?: CommandAliases;
@@ -26,6 +26,8 @@ export type Command = {
   requiresSynchronization?: boolean;
   requiresOpAdmin?: boolean;
   requiresOnboardingFinished?: boolean;
+  utilisation?: string;
+  description?: string;
 };
 
 export type ButtonHandler = {
