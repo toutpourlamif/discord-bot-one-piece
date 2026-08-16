@@ -3,6 +3,7 @@ import { ValidationError } from '../../../discord/errors.js';
 import type { Command } from '../../../discord/types.js';
 import { buildOpEmbed, getFormattedCommand } from '../../../discord/utils/index.js';
 
+//TODO: remplir les clés utilisation et help pour chaque commande du jeu
 export const helpCommand: Command = {
   names: { fr: 'help', en: 'help' },
   requiresSynchronization: false,
