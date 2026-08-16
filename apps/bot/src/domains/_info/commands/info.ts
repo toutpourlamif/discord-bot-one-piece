@@ -10,11 +10,13 @@ import { infoProviderByDomain, infoProviders } from '../registry.js';
 
 const MIN_QUERY_LENGTH = 2;
 const ENTITIES_DISPLAYED_LIMIT = 10;
-
+//TODO: penser à traduire utilisation et desc en anglais dans tous les fichiers de commande
 export const infoCommand: Command = {
   names: { fr: 'info', en: 'info' },
   aliases: { fr: ['recherche'], en: ['search'] },
   requiresSynchronization: false,
+  utilisation: '<nom/ressource>',
+  description: `La commande info permet d'obtenir des informations supplémentaires sur des personnages ou ressources du jeu.`,
   async handler({ message, args }) {
     const query = getQuery(args, {
       emptyMessage: `Ta recherche doit faire au moins ${MIN_QUERY_LENGTH} caractères.`,

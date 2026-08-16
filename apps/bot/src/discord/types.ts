@@ -18,7 +18,7 @@ export type CommandContext = {
   player: Player;
   guild: Guild;
 };
-
+//TODO: penser à traduire utilisation et description en anglais
 export type Command = {
   names: CommandNames;
   aliases?: CommandAliases;
