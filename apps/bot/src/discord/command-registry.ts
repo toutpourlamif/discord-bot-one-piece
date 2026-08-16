@@ -17,25 +17,15 @@ import { getAllKeywordsOfCommand } from './command-names.js';
 import { ValidationError } from './errors.js';
 import type { Command } from './types.js';
 
-const allCommands: Array<Command> = [
-  ...playerCommands,
-  ...infoCommands,
-  ...devCommands,
-  ...shipCommands,
-  ...resourceCommands,
-  ...fishingCommands,
-  ...crewCommands,
-  ...guildCommands,
-  ...eventCommands,
-  ...onboardingCommands,
-  ...tavernCommands,
-];
-
-const registry = buildRegistry(allCommands);
+// Calculé au premier appel plutôt qu'au chargement du module : `_info` (via `help.ts`) importe
+// `resolveCommand` depuis ce fichier, qui importe `infoCommands` en retour. Un calcul immédiat au
+// chargement percute ce cycle d'imports ESM (`ReferenceError: Cannot access ... before initialization`
+// selon l'ordre de chargement) — le calcul paresseux laisse le temps à tous les modules de s'initialiser.
+let registry: Map<string, Array<CommandMatch>> | undefined;
 
 /** Résout le mot saisi vers une commande, en privilégiant la langue de la guild. */
 export function resolveCommand(rawName: string, language: SupportedLanguage): Command | undefined {
-  const matches = registry.get(rawName.toLowerCase());
+  const matches = getRegistry().get(rawName.toLowerCase());
   if (!matches) return undefined;
 
   const inGuildLanguage = matches.filter((match) => match.language === language);
@@ -52,6 +42,27 @@ type CommandMatch = {
   command: Command;
   language: SupportedLanguage;
 };
+
+function getRegistry(): Map<string, Array<CommandMatch>> {
+  if (registry) return registry;
+
+  const allCommands: Array<Command> = [
+    ...playerCommands,
+    ...infoCommands,
+    ...devCommands,
+    ...shipCommands,
+    ...resourceCommands,
+    ...fishingCommands,
+    ...crewCommands,
+    ...guildCommands,
+    ...eventCommands,
+    ...onboardingCommands,
+    ...tavernCommands,
+  ];
+
+  registry = buildRegistry(allCommands);
+  return registry;
+}
 
 function buildRegistry(commands: Array<Command>): Map<string, Array<CommandMatch>> {
   const registry = new Map<string, Array<CommandMatch>>();
